@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- guild:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squire: the game backend · Guild</title>
+  <meta name="description" content="Anonymous players, cloud saves, Remote Config with versions and rollback, leaderboards and co-op lobbies with a UDP relay, for Unity and Godot.">
+  <link rel="canonical" href="https://factoriato.com/guild/squire/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guild by Factoriato">
+  <meta property="og:title" content="Squire: the game backend · Guild">
+  <meta property="og:description" content="Anonymous players, cloud saves, Remote Config with versions and rollback, leaderboards and co-op lobbies with a UDP relay, for Unity and Godot.">
+  <meta property="og:url" content="https://factoriato.com/guild/squire/">
+  <meta property="og:image" content="https://factoriato.com/guild/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#243FA8">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <!-- /guild:head -->
+</head>
+<body class="product-squire">
+<!-- guild:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="112" height="30"></a>
+  <nav class="links" aria-label="Main"><a href="../squire/" aria-current="page">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/">Self-hosting</a></nav>
+  <div class="nav-spacer"></div>
+  <a class="by" href="https://factoriato.com/">by Factoriato</a>
+  <a class="btn btn-primary" href="../self-hosting/">Get Guild</a>
+  <details class="site-menu"><summary aria-label="Menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><nav aria-label="Main (mobile)"><a href="../squire/" aria-current="page">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/">Self-hosting</a><a href="https://factoriato.com/">Factoriato</a></nav></details>
+</header>
+<!-- /guild:nav -->
+
+<main id="main">
+<section class="site-section hero">
+  <div class="site-wrap hero-grid">
+    <div>
+      <div class="product-badge"><img src="../assets/logos/squire-mark.svg" alt="">Squire</div>
+      <h1>The game backend, <span>already built</span></h1>
+      <p class="lead">Players, cloud saves, Remote Config, leaderboards and co-op lobbies, with a console to see and change all of it. Squire is the core of Guild; Lantern and Crossroads build on it.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" href="../docs/">Quickstart <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-lg" href="../self-hosting/"><svg class="icon" data-icon="server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Self-host</a>
+      </div>
+    </div>
+    <figure class="browser-frame">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">guild.skyward.example · Remote Config</div></div>
+      <img src="../assets/screens/remote-config.webp" width="1440" height="900" alt="Remote Config in the console: five live values, a review-and-publish panel and the version history with roll back.">
+    </figure>
+  </div>
+</section>
+
+<section class="site-section alt">
+  <div class="site-wrap">
+    <div class="feature-row">
+      <div>
+        <div class="eyebrow">Players</div>
+        <h2 class="mt-8">A player on the first launch, an account when they want one</h2>
+        <p>Players start anonymous and keep their progress when you link a device or your own ID later. Sessions use short-lived signed tokens that the SDK refreshes for you.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Anonymous, device and custom-ID sign-in</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Profiles with a display name, avatar and your own data</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Search, ban, reset, export and delete players from the console</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Separate Development and Production environments per game</li>
+        </ul>
+      </div>
+      <figure class="browser-frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">Players</div></div>
+        <img src="../assets/screens/players.webp" width="1440" height="900" loading="lazy" alt="The Players page: a searchable list with platform, version, last seen, storage used and status.">
+      </figure>
+    </div>
+
+    <div class="feature-row flip">
+      <div>
+        <div class="eyebrow">Cloud saves and Remote Config</div>
+        <h2 class="mt-8">Save progress. Change the game without a release.</h2>
+        <p>Each player gets key-value storage with versions, so two devices can't silently overwrite each other. Remote Config changes go into a draft, get reviewed, and are published as a new version you can roll back.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Up to 256 KB per key and 1 MB per player, checked in the SDK and on the server</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Optimistic writes: save only if the version is still the one you loaded</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Typed config values (int, float, bool, string, JSON) with history</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cached on the device: a game that starts offline uses the last config</li>
+        </ul>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><b>Save and read config</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="c">// Unity</span>
+<span class="k">var</span> save = <span class="k">await</span> Guild.Squire.Storage.<span class="f">LoadAsync</span>(<span class="s">"save.slot1"</span>);
+<span class="k">await</span> Guild.Squire.Storage.<span class="f">SaveAsync</span>(<span class="s">"save.slot1"</span>, progress,
+    expectedVersion: save?.Version);
+<span class="k">float</span> spawn = Guild.Squire.RemoteConfig.<span class="f">Get</span>(<span class="s">"enemy_spawn_rate"</span>, <span class="s">1f</span>);</code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="c"># Godot</span>
+<span class="k">var</span> save = <span class="k">await</span> Guild.squire.storage.<span class="f">load</span>(<span class="s">"save.slot1"</span>)
+<span class="k">var</span> version = save.value[<span class="s">"version"</span>] <span class="k">if</span> save.value <span class="k">else</span> -<span class="s">1</span>
+<span class="k">await</span> Guild.squire.storage.<span class="f">save</span>(<span class="s">"save.slot1"</span>, progress, version)
+<span class="k">var</span> spawn = Guild.squire.remote_config.<span class="f">get_value</span>(<span class="s">"enemy_spawn_rate"</span>, <span class="s">1.0</span>)</code></pre>
+      </div>
+    </div>
+
+    <div class="feature-row" id="coop">
+      <div>
+        <div class="eyebrow">Co-op Sessions</div>
+        <h2 class="mt-8">Lobbies and a relay for host-authoritative co-op</h2>
+        <p>A player creates a lobby and shares a six-character code; friends join; the host starts the session and everyone connects through Guild's UDP relay. The console shows each lobby, its players and relay health.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lobby codes, up to 8 players, kick and leave</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A relay that runs on your server, with round-trip times and traffic per session</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>When the host leaves, the next player becomes host and your game is told</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Transports for Netcode for GameObjects and Godot's <code>MultiplayerPeer</code>, with reliable, ordered delivery</li>
+          <li><svg class="icon" data-icon="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Coming soon: direct peer-to-peer before the relay</li>
+        </ul>
+      </div>
+      <figure class="browser-frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">Co-op Sessions</div></div>
+        <img src="../assets/screens/coop.webp" width="1440" height="900" loading="lazy" alt="Co-op Sessions in the console: lobbies with their codes, state, players, host and region.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="site-section">
+  <div class="site-wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Also in Squire</div>
+      <h2 class="site-h2 mt-8">The parts every live game ends up needing</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><h3><svg class="icon" data-icon="trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>Leaderboards</h3><p>Boards that reset daily, weekly or monthly, or never. Top scores and the scores around a player. Switched on per game.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1"/><path d="M22 16v-1a3 3 0 0 0-3-3h-4"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="11" r="3"/></svg>Team roles</h3><p>Owner, Admin, Developer and Viewer roles per organisation, with invites and an audit log of every change.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>Keys per environment</h3><p>Public keys identify a game and environment and are safe in a build. Server keys stay on your servers.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>Observed health</h3><p>The console shows what Guild actually measures: probes every 30 seconds, usage and limits. Nothing is shown as healthy without a check.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Player data rights</h3><p>Export a player's data as JSON or delete them everywhere, including their analytics, from the console or the API.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Global data</h3><p>Shared, read-only data for every player, like event schedules or shop rotations, managed from your servers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="site-section alt final">
+  <div class="site-wrap">
+    <h2 class="site-h2">Add Squire to your game</h2>
+    <p>Start the server, paste a public key into the SDK settings and sign in your first player.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="../docs/">Quickstart</a>
+      <a class="btn btn-lg" href="../lantern/">Next: Lantern</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- guild:footer -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="104" height="28"></a>
+      <p class="mt-8" style="max-width:300px">Open-source game backend, analytics and A/B testing for Unity and Godot. Made by <a href="https://factoriato.com/">Factoriato</a>.</p>
+    </div>
+    <div><h2>Products</h2><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a></div>
+    <div><h2>Developers</h2><a href="../docs/">Quickstart</a><a href="../self-hosting/">Self-hosting</a><a href="https://github.com/factoriato/guild-server">Server source</a><a href="https://github.com/factoriato/guild-unity">Unity SDK</a><a href="https://github.com/factoriato/guild-godot">Godot SDK</a></div>
+    <div><h2>Factoriato</h2><a href="https://factoriato.com/">factoriato.com</a><a href="https://factoriato.com/feedback/?app=other">Contact</a><a href="https://factoriato.com/privacy/">Privacy</a><a href="https://factoriato.com/terms/">Terms</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2027 Factoriato</span><span>Servers and console AGPL-3.0 · SDKs MIT · The Guild name and logos are trademarks</span></div>
+</footer>
+<!-- /guild:footer -->
+</body>
+</html>

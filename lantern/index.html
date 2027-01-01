@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- guild:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern: game analytics and crash reports · Guild</title>
+  <meta name="description" content="Retention, funnels, events, crash grouping and release health for your game, with an offline event queue in the SDK and clear retention rules.">
+  <link rel="canonical" href="https://factoriato.com/guild/lantern/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guild by Factoriato">
+  <meta property="og:title" content="Lantern: game analytics and crash reports · Guild">
+  <meta property="og:description" content="Retention, funnels, events, crash grouping and release health for your game, with an offline event queue in the SDK and clear retention rules.">
+  <meta property="og:url" content="https://factoriato.com/guild/lantern/">
+  <meta property="og:image" content="https://factoriato.com/guild/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#243FA8">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <!-- /guild:head -->
+</head>
+<body class="product-lantern">
+<!-- guild:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="112" height="30"></a>
+  <nav class="links" aria-label="Main"><a href="../squire/">Squire</a><a href="../lantern/" aria-current="page">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/">Self-hosting</a></nav>
+  <div class="nav-spacer"></div>
+  <a class="by" href="https://factoriato.com/">by Factoriato</a>
+  <a class="btn btn-primary" href="../self-hosting/">Get Guild</a>
+  <details class="site-menu"><summary aria-label="Menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><nav aria-label="Main (mobile)"><a href="../squire/">Squire</a><a href="../lantern/" aria-current="page">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/">Self-hosting</a><a href="https://factoriato.com/">Factoriato</a></nav></details>
+</header>
+<!-- /guild:nav -->
+
+<main id="main">
+<section class="site-section hero">
+  <div class="site-wrap hero-grid">
+    <div>
+      <div class="product-badge"><img src="../assets/logos/lantern-mark.svg" alt="">Lantern</div>
+      <h1>See who comes back, <span>and what breaks</span></h1>
+      <p class="lead">Analytics and crash reports for your game, from the same SDK as your saves and config. Dashboards read pre-computed daily summaries, so they stay fast as your game grows.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" href="../docs/#events">Send your first event <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-lg" href="../self-hosting/"><svg class="icon" data-icon="server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Self-host</a>
+      </div>
+    </div>
+    <figure class="browser-frame">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">guild.skyward.example · Lantern</div></div>
+      <img src="../assets/screens/lantern.webp" width="1440" height="900" alt="Lantern analytics: daily and monthly active players, new players, average session, daily actives chart, retention by install day and a funnel.">
+    </figure>
+  </div>
+</section>
+
+<section class="site-section alt">
+  <div class="site-wrap">
+    <div class="feature-row">
+      <div>
+        <div class="eyebrow">Analytics</div>
+        <h2 class="mt-8">Retention, funnels and events without a data team</h2>
+        <p>The SDK records installs and sessions on its own. Add your own events with a name and a few properties, and Lantern builds the rest.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Daily and monthly active players, new players, session length</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>D1, D7 and D30 retention by install day</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Funnels of up to 10 steps, like tutorial → first level</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>An event catalog with each property's type, and a player's recent events</li>
+        </ul>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><b>Track an event</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="c">// Unity: queued offline, sent in gzipped batches</span>
+Guild.Lantern.<span class="f">Track</span>(<span class="s">"level_complete"</span>, <span class="k">new</span> { level = <span class="s">3</span>, seconds = <span class="s">42.5</span> });
+
+<span class="c">// Ask first, where the law requires it</span>
+Guild.Lantern.<span class="f">SetConsent</span>(<span class="k">true</span>);</code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="c"># Godot: queued offline, sent in gzipped batches</span>
+Guild.lantern.<span class="f">track</span>(<span class="s">"level_complete"</span>, {<span class="s">"level"</span>: <span class="s">3</span>, <span class="s">"seconds"</span>: <span class="s">42.5</span>})
+
+<span class="c"># Ask first, where the law requires it</span>
+Guild.lantern.<span class="f">set_consent</span>(<span class="k">true</span>)</code></pre>
+      </div>
+    </div>
+
+    <div class="feature-row flip">
+      <div>
+        <div class="eyebrow">Stability</div>
+        <h2 class="mt-8">Crashes grouped by cause, health per build</h2>
+        <p>Unhandled exceptions become crash reports automatically. Reports with the same exception and top frames form one group, even when line numbers change between builds.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Groups with reports, affected players and builds</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Crash-free sessions for every version and build</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Full reports kept in object storage; after 1,000 a day for one group, 1 in 100 is kept</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reports over 1 MB are refused, never truncated</li>
+        </ul>
+      </div>
+      <figure class="browser-frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">Crashes &amp; errors</div></div>
+        <img src="../assets/screens/crashes.webp" width="1440" height="900" loading="lazy" alt="Crashes and errors: three crash groups with reports, players and builds, and a release health table of crash-free sessions per build.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="site-section">
+  <div class="site-wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Data you can account for</div>
+      <h2 class="site-h2 mt-8">Every event has a limit, a lifetime and a way out</h2>
+      <p>Lantern is built so you can answer "what do you store, and for how long?" in one sentence.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>Data</th><th>Development</th><th>Production (self-hosted)</th></tr></thead>
+        <tbody>
+          <tr><td>Raw events</td><td>7 days</td><td>90 days</td></tr>
+          <tr><td>Daily summaries (dashboards)</td><td>30 days</td><td>395 days</td></tr>
+          <tr><td>Crash reports</td><td>7 days</td><td>90 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="subtle mt-8">Want longer? Set <code>LANTERN_DEFAULT_PRODUCTION_TIER=pro</code> for 13 months of raw events, 25 months of summaries and 13 months of crash reports, or export events to your own bucket.</p>
+    <div class="cards mt-24">
+      <div class="card"><h3><svg class="icon" data-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Export to your bucket</h3><p>Send raw events to your own S3-compatible bucket as gzipped JSON lines, to keep them longer or load them into your warehouse.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>No IP addresses</h3><p>Lantern never stores IP addresses. Player IDs are pseudonymous, and deleting a player removes their events too.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Limits in the SDK</h3><p>Up to 50 properties, 1 KB per property and 8 KB per event. The SDK refuses an oversized event before it's sent, and says why.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Offline queue</h3><p>Up to 5,000 events wait on the device. If it fills, your own events go first; installs, sessions, purchases and crashes are kept.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="chart-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>Fast dashboards</h3><p>Events go to ClickHouse; dashboards read daily summaries. One Lantern process ingested about 7,400 events a second in our measurements.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Consent built in</h3><p>Turn on "Require consent" and nothing is recorded until the player agrees. Withdrawing consent drops anything still queued.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="site-section alt final">
+  <div class="site-wrap">
+    <h2 class="site-h2">Lantern comes with every Guild server</h2>
+    <p>No extra SDK and no extra account: if your game uses Guild, it can send events today.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="../docs/#events">Quickstart</a>
+      <a class="btn btn-lg" href="../crossroads/">Next: Crossroads</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- guild:footer -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="104" height="28"></a>
+      <p class="mt-8" style="max-width:300px">Open-source game backend, analytics and A/B testing for Unity and Godot. Made by <a href="https://factoriato.com/">Factoriato</a>.</p>
+    </div>
+    <div><h2>Products</h2><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a></div>
+    <div><h2>Developers</h2><a href="../docs/">Quickstart</a><a href="../self-hosting/">Self-hosting</a><a href="https://github.com/factoriato/guild-server">Server source</a><a href="https://github.com/factoriato/guild-unity">Unity SDK</a><a href="https://github.com/factoriato/guild-godot">Godot SDK</a></div>
+    <div><h2>Factoriato</h2><a href="https://factoriato.com/">factoriato.com</a><a href="https://factoriato.com/feedback/?app=other">Contact</a><a href="https://factoriato.com/privacy/">Privacy</a><a href="https://factoriato.com/terms/">Terms</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2027 Factoriato</span><span>Servers and console AGPL-3.0 · SDKs MIT · The Guild name and logos are trademarks</span></div>
+</footer>
+<!-- /guild:footer -->
+</body>
+</html>

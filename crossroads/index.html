@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- guild:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossroads: A/B testing and rollouts · Guild</title>
+  <meta name="description" content="Experiments and gradual rollouts on Remote Config values, with deterministic assignment on the device, guardrails and honest statistics.">
+  <link rel="canonical" href="https://factoriato.com/guild/crossroads/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guild by Factoriato">
+  <meta property="og:title" content="Crossroads: A/B testing and rollouts · Guild">
+  <meta property="og:description" content="Experiments and gradual rollouts on Remote Config values, with deterministic assignment on the device, guardrails and honest statistics.">
+  <meta property="og:url" content="https://factoriato.com/guild/crossroads/">
+  <meta property="og:image" content="https://factoriato.com/guild/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#243FA8">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <!-- /guild:head -->
+</head>
+<body class="product-crossroads">
+<!-- guild:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="112" height="30"></a>
+  <nav class="links" aria-label="Main"><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/" aria-current="page">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/">Self-hosting</a></nav>
+  <div class="nav-spacer"></div>
+  <a class="by" href="https://factoriato.com/">by Factoriato</a>
+  <a class="btn btn-primary" href="../self-hosting/">Get Guild</a>
+  <details class="site-menu"><summary aria-label="Menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><nav aria-label="Main (mobile)"><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/" aria-current="page">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/">Self-hosting</a><a href="https://factoriato.com/">Factoriato</a></nav></details>
+</header>
+<!-- /guild:nav -->
+
+<main id="main">
+<section class="site-section hero">
+  <div class="site-wrap hero-grid">
+    <div>
+      <div class="product-badge"><img src="../assets/logos/crossroads-mark.svg" alt="">Crossroads</div>
+      <h1>Test the change <span>before everyone gets it</span></h1>
+      <p class="lead">Experiments and gradual rollouts on the Remote Config values your game already reads. Crossroads measures them with Lantern and tells you plainly when a result isn't conclusive yet.</p>
+      <div class="ctas">
+        <a class="btn btn-primary btn-lg" href="../docs/#variant">Read a variant <svg class="icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-lg" href="../self-hosting/"><svg class="icon" data-icon="server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>Self-host</a>
+      </div>
+    </div>
+    <figure class="browser-frame">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">guild.skyward.example · Crossroads</div></div>
+      <img src="../assets/screens/experiment.webp" width="1440" height="900" alt="A running experiment: players and conversion per arm, the lift with its 95% interval and confidence, marked Not conclusive, and the sample size still needed.">
+    </figure>
+  </div>
+</section>
+
+<section class="site-section alt">
+  <div class="site-wrap">
+    <div class="feature-row">
+      <div>
+        <div class="eyebrow">Experiments</div>
+        <h2 class="mt-8">An experiment is a config value with an audience and a goal</h2>
+        <p>Pick a Remote Config key, give each variant a value and a weight, choose who's in and what success means. Your game code doesn't change: it reads the key as before.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Variants assigned on the device from the player ID, the same way as on the server</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Audiences by platform, app version range and new players</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Goals: conversion to an event, event counts, D1/D7 retention, session length, crash-free sessions</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>One exposure event per experiment per session, sent automatically</li>
+        </ul>
+      </div>
+      <div class="code-wrap">
+        <div class="code-head"><b>Read a variant</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="c">// Unity: the experiment's value, or the live one</span>
+<span class="k">int</span> chaos = Guild.Crossroads.<span class="f">GetConfig</span>(<span class="s">"cabin_chaos_level"</span>, <span class="s">3</span>);
+
+<span class="c">// Or branch on the variant itself</span>
+<span class="k">if</span> (Guild.Crossroads.<span class="f">GetVariant</span>(<span class="s">"cabin_chaos_v2"</span>) == <span class="s">"b"</span>) { <span class="c">/* … */</span> }</code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="c"># Godot: the experiment's value, or the live one</span>
+<span class="k">var</span> chaos = Guild.crossroads.<span class="f">get_config</span>(<span class="s">"cabin_chaos_level"</span>, <span class="s">3</span>)
+
+<span class="c"># Or branch on the variant itself</span>
+<span class="k">if</span> Guild.crossroads.<span class="f">get_variant</span>(<span class="s">"cabin_chaos_v2"</span>) == <span class="s">"b"</span>:
+    <span class="k">pass</span></code></pre>
+      </div>
+    </div>
+
+    <div class="feature-row flip">
+      <div>
+        <div class="eyebrow">Honest results</div>
+        <h2 class="mt-8">"Not conclusive" until it is</h2>
+        <p>Each arm shows its players, the goal value and the lift with a 95% interval. A result is called conclusive only at 95% confidence <em>and</em> once the sample size you planned for is reached, and the page says how many players and days are still needed.</p>
+        <ul class="features">
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sample size from your minimum detectable effect</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ship the winner: its value becomes a Remote Config draft, merged with any edits made since</li>
+          <li><svg class="icon" data-icon="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Pause, resume or stop at any time; every change is in the audit log</li>
+        </ul>
+      </div>
+      <figure class="browser-frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url">Experiments</div></div>
+        <img src="../assets/screens/crossroads.webp" width="1440" height="900" loading="lazy" alt="The experiments list: a running experiment at 100% allocation and a rollout at 1%.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="site-section">
+  <div class="site-wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Rollouts</div>
+      <h2 class="site-h2 mt-8">Turn it on for 1%, then 5%, then everyone</h2>
+      <p>A rollout gives a new value to a growing share of players, in steps you choose (1, 5, 25, 50 and 100% by default). Players not yet included keep the live value and are measured as the control.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3><svg class="icon" data-icon="shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Guardrails</h3><p>Set a metric that mustn't drop, like crash-free sessions. A rollout that breaks its guardrail is paused; an experiment is flagged. Guardrails wait for 100 players per arm before acting.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>Stable assignment</h3><p>A player's bucket comes from a hash of the experiment's salt and their ID. Growing a rollout adds players; nobody already in it flips back.</p></div>
+      <div class="card"><h3><svg class="icon" data-icon="flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>Kept as long as needed</h3><p>Events from an experiment are kept until 90 days after it ends, even past your normal raw-event retention, so results stay reproducible.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="site-section alt final">
+  <div class="site-wrap">
+    <h2 class="site-h2">Crossroads comes with every Guild server</h2>
+    <p>If your game reads Remote Config through Guild, it's ready for experiments.</p>
+    <div class="ctas">
+      <a class="btn btn-primary btn-lg" href="../docs/#variant">Quickstart</a>
+      <a class="btn btn-lg" href="../pricing/">Pricing</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- guild:footer -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="104" height="28"></a>
+      <p class="mt-8" style="max-width:300px">Open-source game backend, analytics and A/B testing for Unity and Godot. Made by <a href="https://factoriato.com/">Factoriato</a>.</p>
+    </div>
+    <div><h2>Products</h2><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a></div>
+    <div><h2>Developers</h2><a href="../docs/">Quickstart</a><a href="../self-hosting/">Self-hosting</a><a href="https://github.com/factoriato/guild-server">Server source</a><a href="https://github.com/factoriato/guild-unity">Unity SDK</a><a href="https://github.com/factoriato/guild-godot">Godot SDK</a></div>
+    <div><h2>Factoriato</h2><a href="https://factoriato.com/">factoriato.com</a><a href="https://factoriato.com/feedback/?app=other">Contact</a><a href="https://factoriato.com/privacy/">Privacy</a><a href="https://factoriato.com/terms/">Terms</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2027 Factoriato</span><span>Servers and console AGPL-3.0 · SDKs MIT · The Guild name and logos are trademarks</span></div>
+</footer>
+<!-- /guild:footer -->
+</body>
+</html>

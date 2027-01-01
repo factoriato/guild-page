@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- guild:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosting · Guild</title>
+  <meta name="description" content="Run the whole Guild suite on one server with Docker Compose: requirements, install, first-run setup, TLS, backups and upgrades.">
+  <link rel="canonical" href="https://factoriato.com/guild/self-hosting/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guild by Factoriato">
+  <meta property="og:title" content="Self-hosting · Guild">
+  <meta property="og:description" content="Run the whole Guild suite on one server with Docker Compose: requirements, install, first-run setup, TLS, backups and upgrades.">
+  <meta property="og:url" content="https://factoriato.com/guild/self-hosting/">
+  <meta property="og:image" content="https://factoriato.com/guild/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#243FA8">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <!-- /guild:head -->
+</head>
+<body class="product-guild">
+<!-- guild:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="112" height="30"></a>
+  <nav class="links" aria-label="Main"><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/" aria-current="page">Self-hosting</a></nav>
+  <div class="nav-spacer"></div>
+  <a class="by" href="https://factoriato.com/">by Factoriato</a>
+  <a class="btn btn-primary" href="../self-hosting/">Get Guild</a>
+  <details class="site-menu"><summary aria-label="Menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><nav aria-label="Main (mobile)"><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/">Docs</a><a href="../self-hosting/" aria-current="page">Self-hosting</a><a href="https://factoriato.com/">Factoriato</a></nav></details>
+</header>
+<!-- /guild:nav -->
+
+<main id="main" class="doc">
+  <nav class="toc" aria-label="On this page">
+    <h2>Self-hosting</h2>
+    <a href="#requirements">Requirements</a>
+    <a href="#install">Install</a>
+    <a href="#setup">First-run setup</a>
+    <a href="#public">Put it on the internet</a>
+    <a href="#settings">Settings</a>
+    <a href="#backups">Backups</a>
+    <a href="#upgrades">Upgrades</a>
+    <a href="#what">What's running</a>
+  </nav>
+
+  <article>
+    <div class="eyebrow">Docs</div>
+    <h1 class="mt-8">Self-host Guild</h1>
+    <p class="lead">Run Squire, Lantern, Crossroads, the console and the co-op relay on one server with Docker Compose. Your players' data stays on your machine.</p>
+
+    <h2 id="requirements">Requirements</h2>
+    <table class="spec">
+      <tbody>
+        <tr><th scope="row">Software</th><td>Linux (or macOS for testing) with Docker 24+ and Docker Compose v2, and <code>git</code></td></tr>
+        <tr><th scope="row">To start</th><td>2 vCPUs, 4 GB of RAM, 20 GB of disk</td></tr>
+        <tr><th scope="row">Network</th><td>TCP 443 for the console and SDK (through your TLS proxy), UDP 7777 for the co-op relay</td></tr>
+      </tbody>
+    </table>
+    <p>In our measurements on a 4-vCPU machine, the whole suite idled at about 610 MB of memory and took about 22,000 events a second with under 1 GB of memory. That's a day of analytics for a game with 12,500 daily players every minute. Analytics take about 45 MB of disk per million events: that same game uses about 1.7 GB a month.</p>
+
+    <h2 id="install">Install</h2>
+    <div class="code-wrap"><div class="code-head"><b>On the server</b></div>
+<pre class="code-block" tabindex="0"><code>git clone https://github.com/factoriato/guild-server.git
+cd guild-server/deploy/compose
+./guild up</code></pre></div>
+    <p><code>./guild up</code> does three things:</p>
+    <ol>
+      <li>The first time, it creates <code>.env</code> from <code>.env.example</code> with new random secrets.</li>
+      <li>It builds the containers from the checkout.</li>
+      <li>It starts them and waits until every service reports healthy.</li>
+    </ol>
+    <p>The console is then at <code>http://localhost:8700</code> on that machine.</p>
+    <div class="callout warn"><svg class="icon" data-icon="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Back up <code>.env</code> now.</b> It holds <code>GUILD_MASTER_KEY</code>, which encrypts signing keys and export credentials. Without it, they can't be decrypted.</div></div>
+    <p>Other commands:</p>
+    <ul>
+      <li><code>./guild status</code> shows the state of each service.</li>
+      <li><code>./guild logs [service]</code> follows the logs.</li>
+      <li><code>./guild down</code> stops everything. Your data stays in Docker volumes.</li>
+    </ul>
+
+    <h2 id="setup">First-run setup</h2>
+    <p>Until the first account exists, the console asks for a setup token. Squire prints it in its log:</p>
+    <div class="code-wrap"><div class="code-head"><b>Terminal</b></div>
+<pre class="code-block" tabindex="0"><code>./guild logs squire | grep setup_token</code></pre></div>
+    <p>Enter the token, then create the owner account and organization.</p>
+    <p>After that, accounts are by invitation only. An Owner or Admin invites people from <b>Members</b>. Guild doesn't send real email yet: invite links appear in the Squire log and in the bundled Mailpit inbox at <code>http://localhost:8025</code> on the server.</p>
+
+    <h2 id="public">Put it on the internet</h2>
+    <p>The gateway only listens on <code>127.0.0.1</code>. Put a TLS proxy in front of it, then tell Guild its public address in <code>.env</code> and run <code>./guild up</code> again.</p>
+    <div class="code-wrap"><div class="code-head"><b>.env</b></div>
+<pre class="code-block" tabindex="0"><code>GUILD_PUBLIC_URL=https://guild.example.com
+SQUIRE_RELAY_PUBLIC_ADDR=guild.example.com:7777</code></pre></div>
+    <div class="code-wrap"><div class="code-head"><b>Caddyfile</b> (gets the certificate for you)</div>
+<pre class="code-block" tabindex="0"><code>guild.example.com {
+    reverse_proxy 127.0.0.1:8700
+}</code></pre></div>
+    <div class="code-wrap"><div class="code-head"><b>nginx</b> (with your own certificate)</div>
+<pre class="code-block" tabindex="0"><code>server {
+    listen 443 ssl;
+    server_name guild.example.com;
+    ssl_certificate     /etc/ssl/guild.example.com/fullchain.pem;
+    ssl_certificate_key /etc/ssl/guild.example.com/privkey.pem;
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8700;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}</code></pre></div>
+    <p>Open UDP port 7777 in your firewall for the relay. Game builds use <code>https://guild.example.com</code> as their endpoint.</p>
+
+    <h2 id="settings">Settings</h2>
+    <p>All settings are in <code>.env</code> and explained in <code>.env.example</code>. The ones you're most likely to change:</p>
+    <table class="spec">
+      <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>GUILD_PUBLIC_URL</code></td><td><code>http://localhost:8700</code></td><td>The address people and game builds use; also used in invite links</td></tr>
+        <tr><td><code>GUILD_SIGNUP</code></td><td><code>invite</code></td><td><code>open</code> lets anyone who reaches the console create an account</td></tr>
+        <tr><td><code>LANTERN_DEFAULT_PRODUCTION_TIER</code></td><td><code>starter</code></td><td>Analytics retention for new Production environments. <code>starter</code>: 90 days of raw events and 13 months of summaries. <code>pro</code>: 13 months and 25 months.</td></tr>
+        <tr><td><code>SQUIRE_RELAY_PUBLIC_ADDR</code></td><td><code>127.0.0.1:7777</code></td><td>The host and port game clients use to reach the relay</td></tr>
+        <tr><td><code>RELAY_REGION</code></td><td><code>local</code></td><td>The region name shown in the console for this relay</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="backups">Backups</h2>
+    <p><code>./guild backup</code> runs while Guild is running and writes one folder with:</p>
+    <ul>
+      <li>a PostgreSQL dump: accounts, players, saves, config, experiments;</li>
+      <li>every analytics row from ClickHouse;</li>
+      <li>the crash reports and exports;</li>
+      <li>a copy of <code>.env</code>;</li>
+      <li>checksums.</li>
+    </ul>
+    <div class="code-wrap"><div class="code-head"><b>On the server</b></div>
+<pre class="code-block" tabindex="0"><code>./guild backup                         # → backups/20270101T033000Z/
+./guild restore backups/20270101T033000Z   # replaces this installation's data</code></pre></div>
+    <p>Restore checks the checksums, refuses a backup made with a different <code>GUILD_MASTER_KEY</code>, reloads everything and verifies the analytics row counts. To move to a new server, clone Guild there, copy the folder over and run <code>./guild restore</code>.</p>
+    <p>Backups contain player data and your secrets: store them encrypted and off the server. Run one from cron every day; <code>docs/self-hosting.md</code> in the server repository has an example.</p>
+
+    <h2 id="upgrades">Upgrades</h2>
+    <div class="code-wrap"><div class="code-head"><b>On the server</b></div>
+<pre class="code-block" tabindex="0"><code>cd guild-server
+git fetch --tags && git checkout vX.Y.Z   # the release you want
+cd deploy/compose && ./guild up</code></pre></div>
+    <p>Database changes are applied automatically when the services start, and they only go forward. Read the release notes first and run <code>./guild backup</code> before every upgrade; to go back, check out the previous release and restore that backup.</p>
+
+    <h2 id="what">What's running</h2>
+    <table class="spec">
+      <thead><tr><th>Service</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>console</code></td><td>The web console and the gateway on port 8700; routes <code>/squire</code>, <code>/lantern</code>, <code>/crossroads</code> and <code>/relay</code></td></tr>
+        <tr><td><code>squire</code></td><td>Accounts, players, storage, Remote Config, Leaderboards, Co-op lobbies</td></tr>
+        <tr><td><code>lantern</code></td><td>Event and crash ingestion, summaries, retention, exports</td></tr>
+        <tr><td><code>crossroads</code></td><td>Experiments, rollouts, results and guardrails</td></tr>
+        <tr><td><code>relay</code></td><td>The UDP relay for co-op sessions</td></tr>
+        <tr><td><code>postgres</code>, <code>clickhouse</code>, <code>objects</code></td><td>PostgreSQL 16, ClickHouse and SeaweedFS (S3-compatible storage)</td></tr>
+        <tr><td><code>mailpit</code></td><td>Catches outgoing email (invites) on <code>localhost:8025</code></td></tr>
+      </tbody>
+    </table>
+  </article>
+</main>
+
+<!-- guild:footer -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="104" height="28"></a>
+      <p class="mt-8" style="max-width:300px">Open-source game backend, analytics and A/B testing for Unity and Godot. Made by <a href="https://factoriato.com/">Factoriato</a>.</p>
+    </div>
+    <div><h2>Products</h2><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a></div>
+    <div><h2>Developers</h2><a href="../docs/">Quickstart</a><a href="../self-hosting/">Self-hosting</a><a href="https://github.com/factoriato/guild-server">Server source</a><a href="https://github.com/factoriato/guild-unity">Unity SDK</a><a href="https://github.com/factoriato/guild-godot">Godot SDK</a></div>
+    <div><h2>Factoriato</h2><a href="https://factoriato.com/">factoriato.com</a><a href="https://factoriato.com/feedback/?app=other">Contact</a><a href="https://factoriato.com/privacy/">Privacy</a><a href="https://factoriato.com/terms/">Terms</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2027 Factoriato</span><span>Servers and console AGPL-3.0 · SDKs MIT · The Guild name and logos are trademarks</span></div>
+</footer>
+<!-- /guild:footer -->
+</body>
+</html>

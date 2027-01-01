@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- guild:head -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quickstart · Guild docs</title>
+  <meta name="description" content="Run Guild, add the Unity or Godot SDK, sign in a player, save data, read Remote Config, send events and get an experiment variant.">
+  <link rel="canonical" href="https://factoriato.com/guild/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guild by Factoriato">
+  <meta property="og:title" content="Quickstart · Guild docs">
+  <meta property="og:description" content="Run Guild, add the Unity or Godot SDK, sign in a player, save data, read Remote Config, send events and get an experiment variant.">
+  <meta property="og:url" content="https://factoriato.com/guild/docs/">
+  <meta property="og:image" content="https://factoriato.com/guild/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#243FA8">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/logos/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+  <!-- /guild:head -->
+</head>
+<body class="product-guild">
+<!-- guild:nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="112" height="30"></a>
+  <nav class="links" aria-label="Main"><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/" aria-current="page">Docs</a><a href="../self-hosting/">Self-hosting</a></nav>
+  <div class="nav-spacer"></div>
+  <a class="by" href="https://factoriato.com/">by Factoriato</a>
+  <a class="btn btn-primary" href="../self-hosting/">Get Guild</a>
+  <details class="site-menu"><summary aria-label="Menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary><nav aria-label="Main (mobile)"><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a><a href="../docs/" aria-current="page">Docs</a><a href="../self-hosting/">Self-hosting</a><a href="https://factoriato.com/">Factoriato</a></nav></details>
+</header>
+<!-- /guild:nav -->
+
+<main id="main" class="doc">
+  <nav class="toc" aria-label="On this page">
+    <h2>Quickstart</h2>
+    <a href="#server">1. Start a Guild server</a>
+    <a href="#game">2. Create a game</a>
+    <a href="#install">3. Install the SDK</a>
+    <a href="#player">4. Sign in a player</a>
+    <a href="#save">5. Save and load</a>
+    <a href="#config">6. Read Remote Config</a>
+    <a href="#events">7. Send events</a>
+    <a href="#variant">8. Get a variant</a>
+    <a href="#console">9. See it in the console</a>
+    <a href="#next">Next steps</a>
+  </nav>
+
+  <article>
+    <div class="eyebrow">Docs</div>
+    <h1 class="mt-8">Quickstart: your first player</h1>
+    <p class="lead">Start Guild, add the Unity or Godot SDK, sign in a test player, save progress, read a config value, send an event and get an experiment variant. Then find that player in the console.</p>
+    <p>Each code sample has a Unity and a Godot version; pick your engine once and every sample follows.</p>
+
+    <h2 id="server"><span class="step">1</span>Start a Guild server</h2>
+    <p>On any machine with Docker and Docker Compose v2 (your laptop is fine for this guide):</p>
+    <div class="code-wrap"><div class="code-head"><b>Terminal</b></div>
+<pre class="code-block" tabindex="0"><code>git clone https://github.com/factoriato/guild-server.git
+cd guild-server/deploy/compose
+./guild up
+./guild logs squire | grep setup_token</code></pre></div>
+    <p>The first <code>./guild up</code> creates <code>.env</code> with random secrets, builds the containers and waits until every service is healthy. Open <a href="http://localhost:8700">http://localhost:8700</a>, enter the setup token from the log, and create the owner account. The <a href="../self-hosting/">self-hosting guide</a> covers servers, TLS and backups.</p>
+
+    <h2 id="game"><span class="step">2</span>Create a game</h2>
+    <p>In the console, create a game. Guild gives it a <b>Development</b> and a <b>Production</b> environment, each with its own data and keys. <b>Get started</b> shows what you need for the SDK; you'll find it again under <b>Deployment › API keys</b>:</p>
+    <ul>
+      <li>the <b>endpoint</b>: your server's address, <code>http://localhost:8700</code> here;</li>
+      <li>the <b>project ID</b>, like <code>sc-6a5edb</code>;</li>
+      <li>the <b>public key</b> for Development, <code>pk_dev_…</code> (Production keys start with <code>pk_live_</code>).</li>
+    </ul>
+    <div class="callout"><svg class="icon" data-icon="key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg><div>Public keys only identify a game and environment, so they're safe in a build. <b>Server keys</b> (<code>sk_…</code>) can change data and must never go in a game.</div></div>
+
+    <h2 id="install"><span class="step">3</span>Install the SDK</h2>
+    <h3>Unity (2022.3 LTS or Unity 6)</h3>
+    <ol>
+      <li><b>Window › Package Manager › + › Add package from git URL</b>, and paste <code>https://github.com/factoriato/guild-unity.git#0.1.0</code>.</li>
+      <li><b>Guild › Settings</b> creates <code>Assets/Guild/Resources/GuildSettings.asset</code>. Fill in the endpoint, project ID and Development public key.</li>
+    </ol>
+    <h3>Godot (4.3 or later)</h3>
+    <ol>
+      <li>Copy <code>addons/guild</code> from <a href="https://github.com/factoriato/guild-godot">guild-godot</a> into your project.</li>
+      <li><b>Project › Project Settings › Plugins</b>: enable <b>Guild</b>. It adds the <code>Guild</code> autoload and creates <code>res://guild_settings.tres</code>; fill in the same three values.</li>
+    </ol>
+    <p>With settings in place, the SDK signs the player in, starts an analytics session and fetches Remote Config when the game starts. The samples below do these steps explicitly, so you can see each one.</p>
+
+    <h2 id="player"><span class="step">4</span>Sign in a player</h2>
+    <p>Anonymous sign-in creates a player the first time and resumes the same player on later launches.</p>
+    <div class="code-wrap">
+      <div class="code-head"><b>Sign in</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="k">using</span> Factoriato.Guild;
+<span class="k">using</span> UnityEngine;
+
+<span class="k">public class</span> GameBootstrap : MonoBehaviour
+{
+    <span class="k">async void</span> <span class="f">Start</span>()
+    {
+        <span class="k">var</span> player = <span class="k">await</span> Guild.Squire.Auth.<span class="f">SignInAnonymouslyAsync</span>();
+        Debug.<span class="f">Log</span>(<span class="s">$"Signed in as {player.Id}"</span>);
+    }
+}</code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="k">extends</span> Node
+
+<span class="k">func</span> <span class="f">_ready</span>() -> <span class="k">void</span>:
+    <span class="k">var</span> r := <span class="k">await</span> Guild.squire.auth.<span class="f">sign_in_anonymously</span>()
+    <span class="k">if</span> r.ok:
+        <span class="f">print</span>(<span class="s">"Signed in as "</span>, Guild.squire.auth.<span class="f">player_id</span>())
+    <span class="k">else</span>:
+        <span class="f">push_warning</span>(r.message)</code></pre>
+    </div>
+    <p>Unity methods throw <code>GuildException</code> with a <code>Code</code> such as <code>value_too_large</code>; Godot methods return a <code>GuildResult</code> with <code>ok</code>, <code>value</code>, <code>code</code> and <code>message</code>.</p>
+
+    <h2 id="save"><span class="step">5</span>Save and load</h2>
+    <p>Keys use lowercase letters, digits and <code>_ . -</code>. A key holds up to 256 KB and a player up to 1 MB in total.</p>
+    <div class="code-wrap">
+      <div class="code-head"><b>Cloud save</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="k">await</span> Guild.Squire.Storage.<span class="f">SaveAsync</span>(<span class="s">"save.slot1"</span>, <span class="k">new</span> { level = <span class="s">3</span>, coins = <span class="s">120</span> });
+<span class="k">var</span> save = <span class="k">await</span> Guild.Squire.Storage.<span class="f">LoadAsync</span>(<span class="s">"save.slot1"</span>); <span class="c">// null if missing</span></code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="k">await</span> Guild.squire.storage.<span class="f">save</span>(<span class="s">"save.slot1"</span>, {<span class="s">"level"</span>: <span class="s">3</span>, <span class="s">"coins"</span>: <span class="s">120</span>})
+<span class="k">var</span> save := <span class="k">await</span> Guild.squire.storage.<span class="f">load</span>(<span class="s">"save.slot1"</span>) <span class="c"># save.value is null if missing</span></code></pre>
+    </div>
+
+    <h2 id="config"><span class="step">6</span>Read Remote Config</h2>
+    <p>In the console, open <b>Remote Config</b>, add <code>cabin_chaos_level</code> as an int with value 3, and publish. Reads come from the device's cache and never wait; the default is used until a value arrives.</p>
+    <div class="code-wrap">
+      <div class="code-head"><b>Config value</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="k">await</span> Guild.Squire.RemoteConfig.<span class="f">RefreshAsync</span>();
+<span class="k">int</span> chaos = Guild.Squire.RemoteConfig.<span class="f">Get</span>(<span class="s">"cabin_chaos_level"</span>, <span class="s">3</span>);</code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="k">await</span> Guild.squire.remote_config.<span class="f">refresh</span>()
+<span class="k">var</span> chaos = Guild.squire.remote_config.<span class="f">get_value</span>(<span class="s">"cabin_chaos_level"</span>, <span class="s">3</span>)</code></pre>
+    </div>
+
+    <h2 id="events"><span class="step">7</span>Send events</h2>
+    <p>Installs and sessions are recorded for you. Add your own events with up to 50 properties. They're queued on the device and sent in batches every 10 seconds; <code>Flush</code> sends them now.</p>
+    <div class="code-wrap">
+      <div class="code-head"><b>Analytics</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code>Guild.Lantern.<span class="f">Track</span>(<span class="s">"level_complete"</span>, <span class="k">new</span> { level = <span class="s">3</span>, seconds = <span class="s">42.5</span> });
+<span class="k">await</span> Guild.Lantern.<span class="f">FlushAsync</span>();</code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code>Guild.lantern.<span class="f">track</span>(<span class="s">"level_complete"</span>, {<span class="s">"level"</span>: <span class="s">3</span>, <span class="s">"seconds"</span>: <span class="s">42.5</span>})
+<span class="k">await</span> Guild.lantern.<span class="f">flush</span>()</code></pre>
+    </div>
+    <p>If your game needs consent first, turn on <b>Require consent</b> in the settings and call <code>SetConsent(true)</code> / <code>set_consent(true)</code> once the player agrees.</p>
+
+    <h2 id="variant"><span class="step">8</span>Get an experiment variant</h2>
+    <p>In <b>Crossroads</b>, create an experiment on <code>cabin_chaos_level</code> with a control and a variant <code>b</code> whose value is 5, and start it. Read the key through Crossroads and each player gets their variant's value:</p>
+    <div class="code-wrap">
+      <div class="code-head"><b>Experiment</b><div class="tabs" role="tablist" aria-label="Engine"><button type="button" role="tab" data-engine-tab="unity" hidden>Unity · C#</button><button type="button" role="tab" data-engine-tab="godot" hidden>Godot · GDScript</button></div></div>
+<pre class="code-block" tabindex="0" data-engine-panel="unity"><code><span class="k">await</span> Guild.Squire.RemoteConfig.<span class="f">RefreshAsync</span>(); <span class="c">// experiments arrive with config</span>
+<span class="k">int</span> chaos = Guild.Crossroads.<span class="f">GetConfig</span>(<span class="s">"cabin_chaos_level"</span>, <span class="s">3</span>);
+<span class="k">string</span> variant = Guild.Crossroads.<span class="f">GetVariant</span>(<span class="s">"cabin_chaos_v2"</span>); <span class="c">// "control", "b" or null</span></code></pre>
+<pre class="code-block" tabindex="0" data-engine-panel="godot"><code><span class="k">await</span> Guild.squire.remote_config.<span class="f">refresh</span>() <span class="c"># experiments arrive with config</span>
+<span class="k">var</span> chaos = Guild.crossroads.<span class="f">get_config</span>(<span class="s">"cabin_chaos_level"</span>, <span class="s">3</span>)
+<span class="k">var</span> variant := Guild.crossroads.<span class="f">get_variant</span>(<span class="s">"cabin_chaos_v2"</span>) <span class="c"># "control", "b" or ""</span></code></pre>
+    </div>
+    <p>The first read in a session sends an exposure event, which is how Crossroads counts players per variant.</p>
+
+    <h2 id="console"><span class="step">9</span>See it in the console</h2>
+    <p>Open <b>Players</b> in the Development environment: your test player is there, with the <code>save.slot1</code> key. Their events are on the player's page, and the Lantern and Crossroads dashboards fill in as summaries are computed (every 15 minutes).</p>
+
+    <h2 id="next">Next steps</h2>
+    <ul>
+      <li><a href="../squire/#coop">Co-op Sessions</a>: lobbies, the relay, and the transports for Netcode for GameObjects and Godot multiplayer.</li>
+      <li><a href="https://github.com/factoriato/guild-server/blob/main/docs/sdk/README.md">The SDK guide</a>: every call in both engines side by side, with limits and behaviour.</li>
+      <li><a href="../self-hosting/">Self-hosting</a>: a real server, TLS, backups and upgrades.</li>
+      <li>The sample in each SDK (Unity: <b>Package Manager › Guild › Samples</b>; Godot: the <code>sample</code> folder) exercises every call, including a 2-player co-op test.</li>
+    </ul>
+  </article>
+</main>
+
+<!-- guild:footer -->
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="../"><img src="../assets/logos/guild-lockup.svg" alt="Guild" width="104" height="28"></a>
+      <p class="mt-8" style="max-width:300px">Open-source game backend, analytics and A/B testing for Unity and Godot. Made by <a href="https://factoriato.com/">Factoriato</a>.</p>
+    </div>
+    <div><h2>Products</h2><a href="../squire/">Squire</a><a href="../lantern/">Lantern</a><a href="../crossroads/">Crossroads</a><a href="../pricing/">Pricing</a></div>
+    <div><h2>Developers</h2><a href="../docs/">Quickstart</a><a href="../self-hosting/">Self-hosting</a><a href="https://github.com/factoriato/guild-server">Server source</a><a href="https://github.com/factoriato/guild-unity">Unity SDK</a><a href="https://github.com/factoriato/guild-godot">Godot SDK</a></div>
+    <div><h2>Factoriato</h2><a href="https://factoriato.com/">factoriato.com</a><a href="https://factoriato.com/feedback/?app=other">Contact</a><a href="https://factoriato.com/privacy/">Privacy</a><a href="https://factoriato.com/terms/">Terms</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2027 Factoriato</span><span>Servers and console AGPL-3.0 · SDKs MIT · The Guild name and logos are trademarks</span></div>
+</footer>
+<!-- /guild:footer -->
+</body>
+</html>
